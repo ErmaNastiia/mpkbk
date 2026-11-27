@@ -17,6 +17,12 @@ export const translations = {
       merch: "Merch",
       contacts: "Contacts",
     },
+    cookieConsent: {
+      message:
+        "This site uses cookies to keep you signed in and remember your language preference. By continuing to browse, you agree to their use.",
+      accept: "Accept",
+      decline: "Decline",
+    },
     hero: {
       tagline:
         "I run turnkey HLTV LANs with top-30 teams and a live crowd arena.",
@@ -142,6 +148,12 @@ export const translations = {
       sponsors: "Спонсоры",
       merch: "Мерч",
       contacts: "Контакты",
+    },
+    cookieConsent: {
+      message:
+        "Этот сайт использует файлы cookie, чтобы сохранять вашу сессию и выбранный язык. Продолжая пользоваться сайтом, вы соглашаетесь на их использование.",
+      accept: "Принять",
+      decline: "Отклонить",
     },
     hero: {
       tagline: "Делаю HLTV LANы c топ 30 командами и ареной с живыми зрителями",

@@ -9,6 +9,7 @@ import Videos from "./components/Videos";
 // import Sponsors from "./components/Sponsors"; // temporarily hidden
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import CookieConsent from "./components/CookieConsent";
 
 function App() {
   return (
@@ -30,6 +31,7 @@ function App() {
       </main>
 
       <Footer />
+      <CookieConsent />
     </>
   );
 }
