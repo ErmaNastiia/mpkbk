@@ -39,11 +39,7 @@ export default function Hero() {
           className="hero__wordmark-wrap"
           style={{ "--wordmark-bg": `url(${wordmark})` }}
         >
-          <img
-            src={wordmark}
-            alt={profile.name}
-            className="hero__wordmark"
-          />
+          <img src={wordmark} alt={profile.name} className="hero__wordmark" />
         </div>
         <p className="hero__tagline">{t.hero.tagline}</p>
         <p className="hero__subtitle">{t.hero.subtext}</p>
@@ -55,7 +51,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {showIntro && (
+      {/* {showIntro && (
         <div className="intro-popup" role="dialog" aria-modal="true">
           <button
             className="intro-popup__backdrop"
@@ -73,7 +69,7 @@ export default function Hero() {
             <p>{t.hero.subtext}</p>
           </div>
         </div>
-      )}
+      )} */}
 
       <a href="#about" className="hero__scroll" aria-label="Scroll to About">
         <span />
