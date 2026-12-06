@@ -24,10 +24,12 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_ACCESS_KEY }}
         run: |
           aws configure set default.s3.addressing_style path
-          echo "--- list-buckets ---"
-          aws s3api list-buckets --endpoint-url=https://storage.yandexcloud.net --region ru-central1 --debug 2>&1 | tail -60
-          echo "--- head-bucket mpkbk.ru ---"
-          aws s3api head-bucket --bucket mpkbk.ru --endpoint-url=https://storage.yandexcloud.net --region ru-central1 --debug 2>&1 | tail -60
+          echo "=== list-objects-v2 (this is the call that fails in sync) ==="
+          aws s3api list-objects-v2 --bucket mpkbk.ru --endpoint-url=https://storage.yandexcloud.net --region ru-central1 --debug > /tmp/debug.log 2>&1 || true
+          echo "--- response body / error section ---"
+          grep -A 20 "Response body" /tmp/debug.log | head -40
+          echo "--- botocore ClientError line ---"
+          grep "ClientError\|<Error>\|<Code>\|<Message>" /tmp/debug.log
 
       - name: Sync to bucket
         env:
