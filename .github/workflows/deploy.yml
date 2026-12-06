@@ -3,6 +3,7 @@ name: Deploy to Yandex Object Storage
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -16,6 +17,17 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+
+      - name: Debug bucket access
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.YC_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.YC_SECRET_ACCESS_KEY }}
+        run: |
+          aws configure set default.s3.addressing_style path
+          echo "--- list-buckets ---"
+          aws s3api list-buckets --endpoint-url=https://storage.yandexcloud.net --region ru-central1 --debug 2>&1 | tail -60
+          echo "--- head-bucket mpkbk.ru ---"
+          aws s3api head-bucket --bucket mpkbk.ru --endpoint-url=https://storage.yandexcloud.net --region ru-central1 --debug 2>&1 | tail -60
 
       - name: Sync to bucket
         env:
